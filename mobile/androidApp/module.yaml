@@ -11,3 +11,11 @@ settings:
   android:
     namespace: com.alirahimi.shirazmetro
     applicationId: com.alirahimi.shirazmetro
+    compileSdk: 37
+    minSdk: 24
+    targetSdk: 36
+    versionCode: 1
+    versionName: 1.0.0
+    signing:
+      enabled: true
+      propertiesFile: keystore.properties
