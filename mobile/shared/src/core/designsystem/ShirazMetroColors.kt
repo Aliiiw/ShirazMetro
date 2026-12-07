@@ -35,7 +35,6 @@ object ShirazMetroColors {
     val Line1 = Color(0xFFFF4057)
     val Line2 = Color(0xFF22C55E)
 
-    val HeartPink = Color(0xFFFF5C8A)
     val ShirazLinuxOrange = Color(0xFFF1592D)
 }
 

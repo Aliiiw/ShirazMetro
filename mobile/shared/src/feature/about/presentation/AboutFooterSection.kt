@@ -1,6 +1,5 @@
 package com.alirahimi.shirazmetro.feature.about.presentation
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -29,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
@@ -51,8 +49,6 @@ import com.alirahimi.shirazmetro.resources.contributors_empty
 import com.alirahimi.shirazmetro.resources.contributors_error
 import com.alirahimi.shirazmetro.resources.contributors_loading
 import com.alirahimi.shirazmetro.resources.contributors_title
-import com.alirahimi.shirazmetro.resources.donate_subtitle
-import com.alirahimi.shirazmetro.resources.donate_title
 import com.alirahimi.shirazmetro.resources.footer_free_software
 import com.alirahimi.shirazmetro.resources.footer_made_with_love
 import com.alirahimi.shirazmetro.resources.github_label
@@ -66,7 +62,6 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
-private const val DONATE_URL = "https://donate.sudoshz.ir/embed/widget.php?slug=shirazmetro&theme=dark&lang=fa"
 private const val GITHUB_REPO_URL = "https://github.com/MaxEdison/ShirazMetro"
 private const val FREE_SOFTWARE_URL = "https://sudoshz.ir/what-is-free-software/"
 private const val SHIRAZ_LINUX_URL = "https://sudoshz.ir/"
@@ -103,10 +98,6 @@ fun AboutFooterSection(
         verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        DonationCard(
-            onClick = { onOpenUrl(DONATE_URL) },
-        )
-
         GlassCard(
             modifier = Modifier.fillMaxWidth(),
             contentPadding = PaddingValues(18.dp),
@@ -274,48 +265,6 @@ fun AboutFooterSection(
 }
 
 @Composable
-private fun DonationCard(
-    onClick: () -> Unit,
-) {
-    val shape = RoundedCornerShape(ShirazMetroRadius.Medium)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(ShirazMetroColors.Surface)
-            .border(1.dp, ShirazMetroColors.Border, shape)
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        HeartIcon(
-            color = ShirazMetroColors.HeartPink,
-            modifier = Modifier.size(22.dp),
-        )
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = stringResource(Res.string.donate_title),
-                style = MaterialTheme.typography.titleSmall,
-                color = ShirazMetroColors.TextPrimary,
-            )
-            Text(
-                text = stringResource(Res.string.donate_subtitle),
-                style = MaterialTheme.typography.bodySmall,
-                color = ShirazMetroColors.TextMuted,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-        Text(
-            text = "←",
-            style = MaterialTheme.typography.titleMedium,
-            color = ShirazMetroColors.Brand,
-        )
-    }
-}
-
-@Composable
 private fun ContributorChip(
     contributor: ContributorUi,
     onClick: () -> Unit,
@@ -390,26 +339,6 @@ private fun SocialLinkPill(
             style = MaterialTheme.typography.labelMedium,
             color = ShirazMetroColors.TextPrimary,
         )
-    }
-}
-
-@Composable
-private fun HeartIcon(
-    color: Color,
-    modifier: Modifier = Modifier,
-) {
-    Canvas(modifier = modifier) {
-        val w = size.width
-        val h = size.height
-        val path = Path().apply {
-            moveTo(w * 0.5f, h * 0.88f)
-            cubicTo(w * 0.12f, h * 0.64f, w * 0.04f, h * 0.36f, w * 0.24f, h * 0.20f)
-            cubicTo(w * 0.36f, h * 0.10f, w * 0.46f, h * 0.18f, w * 0.50f, h * 0.28f)
-            cubicTo(w * 0.54f, h * 0.18f, w * 0.64f, h * 0.10f, w * 0.76f, h * 0.20f)
-            cubicTo(w * 0.96f, h * 0.36f, w * 0.88f, h * 0.64f, w * 0.5f, h * 0.88f)
-            close()
-        }
-        drawPath(path = path, color = color)
     }
 }
 

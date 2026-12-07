@@ -38,8 +38,6 @@
     <string name="legend_next">بعدی</string>
     <string name="legend_future">پیش رو</string>
     <string name="offline_cache_badge">حالت آفلاین · داده ذخیره شده</string>
-    <string name="donate_title">حمایت از شیرازمترو</string>
-    <string name="donate_subtitle">پشتیبانی از ادامه توسعه رایگان و متن‌باز</string>
     <string name="contributors_title">مشارکت‌کنندگان</string>
     <string name="contributors_loading">در حال بارگذاری…</string>
     <string name="contributors_empty">مشارکت‌کننده‌ای یافت نشد</string>
