@@ -78,7 +78,11 @@ fun AboutFooterRoot(
     AboutFooterSection(
         state = state,
         onAction = viewModel::onAction,
-        onOpenUrl = { url -> runCatching { uriHandler.openUri(url) } },
+        onOpenUrl = { url ->
+            if (url.startsWith("https://")) {
+                runCatching { uriHandler.openUri(url) }
+            }
+        },
         modifier = modifier,
     )
 }
