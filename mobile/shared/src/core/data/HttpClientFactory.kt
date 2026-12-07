@@ -40,7 +40,7 @@ object HttpClientFactory {
                     KermitLogger.withTag("ShirazMetroHttp").d { message }
                 }
             }
-            level = LogLevel.INFO
+            level = if (isDebugBuild()) LogLevel.INFO else LogLevel.NONE
         }
         defaultRequest {
             contentType(ContentType.Application.Json)
